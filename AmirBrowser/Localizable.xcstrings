@@ -4093,24 +4093,24 @@
         }
       }
     },
-    "Paste a header string, or choose a file, then import. The page reloads with the new cookies." : {
+    "Paste a header string (name=value; …), a cookies.txt file or JSON, or choose a file, then import. The cookies replace this site's, each on the site's whole domain as the site keeps its own, and the page reloads with them." : {
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "الصق header string، أو اختر ملفاً، ثم استورد. تُعاد الصفحة بملفات تعريف الارتباط الجديدة."
+            "value" : "الصق header string (name=value; …) أو ملف cookies.txt أو JSON، أو اختر ملفاً، ثم استورد. تحلّ ملفات تعريف الارتباط محل ملفات هذا الموقع، كلّ واحد منها على نطاق الموقع كله كما يحفظها الموقع نفسه، وتُعاد الصفحة بها."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Paste a header string, or choose a file, then import. The page reloads with the new cookies."
+            "value" : "Paste a header string (name=value; …), a cookies.txt file or JSON, or choose a file, then import. The cookies replace this site's, each on the site's whole domain as the site keeps its own, and the page reloads with them."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Collez un header string, ou choisissez un fichier, puis importez. La page se recharge avec les nouveaux cookies."
+            "value" : "Collez une header string (name=value; …), un fichier cookies.txt ou du JSON, ou choisissez un fichier, puis importez. Les cookies remplacent ceux de ce site, chacun sur tout le domaine du site comme le site garde les siens, et la page se recharge avec."
           }
         }
       }

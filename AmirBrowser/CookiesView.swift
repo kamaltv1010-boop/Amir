@@ -31,6 +31,7 @@ struct CookiesForm: View {
     @State private var exported = ""
     @State private var importText = ""
     @State private var isImporting = false
+    @State private var isConfirmingDelete = false
     @State private var message: Message?
 
     private struct Message: Identifiable {
@@ -75,6 +76,13 @@ struct CookiesForm: View {
         .alert(item: $message) { message in
             Alert(title: Text(message.text))
         }
+        .confirmationDialog(Text("Delete the cookies of \(site)?"), isPresented: $isConfirmingDelete, titleVisibility: .visible) {
+            Button("Delete Cookies", role: .destructive) {
+                deleteSiteCookies()
+            }
+        } message: {
+            Text("The site forgets this profile: you may have to sign in to it again.")
+        }
     }
 
     /// The page's site: its cookies to copy, share or import.
@@ -107,6 +115,11 @@ struct CookiesForm: View {
                 } label: {
                     Label("Save or Share…", systemImage: "square.and.arrow.up")
                 }
+                Button(role: .destructive) {
+                    isConfirmingDelete = true
+                } label: {
+                    Label("Delete the Site's Cookies", systemImage: "trash")
+                }
             }
         } header: {
             Text("Export")
@@ -134,14 +147,14 @@ struct CookiesForm: View {
         } header: {
             Text("Import")
         } footer: {
-            Text("Paste a header string, or choose a file, then import. The page reloads with the new cookies.")
+            Text("Paste a header string (name=value; …), a cookies.txt file or JSON, or choose a file, then import. The cookies replace this site's, each on the site's whole domain as the site keeps its own, and the page reloads with them.")
         }
     }
 
     private func applyImport() {
         let text = importText
         Task {
-            let count = await CookieManager.importHeaderString(text, into: tab.webView)
+            let count = await CookieManager.importCookies(text, into: tab.webView)
             if let count {
                 tab.reload()
                 show("Imported \(count) cookies")
@@ -150,6 +163,16 @@ struct CookiesForm: View {
             } else {
                 show("No cookies found in the text.")
             }
+        }
+    }
+
+    /// Deletes the site's cookies, which also gets it out of a redirect loop
+    /// that cookies of the same name on two domains sent it into.
+    private func deleteSiteCookies() {
+        Task {
+            await CookieManager.deleteSiteCookies(of: tab.webView)
+            exported = await CookieManager.exportHeaderString(from: tab.webView)
+            tab.reload()
         }
     }
 
