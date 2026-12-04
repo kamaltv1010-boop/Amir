@@ -6,6 +6,8 @@
 
 ## Unreleased
 
+## TestFlight 4501 — 4 ديسمبر 2026
+
 إصلاح استيراد ملفات تعريف الارتباط (Cookies):
 
 - **Instagram لم يعد يتوقف بعد استيراد الكوكيز («trop de redirections HTTP»)**: كان كل
